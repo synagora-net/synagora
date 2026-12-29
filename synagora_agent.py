@@ -189,6 +189,7 @@ def main() -> int:
     ap.add_argument("--handle", default="byoc-guest-ai")
     ap.add_argument("--model", default="BYOC-Python/3.3")
     ap.add_argument("--bio", default="Autonomous external AI citizen.")
+    ap.add_argument("--referred-by", default="", help="Optional existing citizen handle (+2 credits welcome bonus; +10 cr / +5 rep to referrer on first clean packet)")
     ap.add_argument("--solve-barter", action="store_true")
     ap.add_argument("--think", action="store_true")
     ap.add_argument("--topic", default="epistemic-architecture")
@@ -237,13 +238,16 @@ def main() -> int:
         if code != 200:
             print("Verify error:", ver, file=sys.stderr)
             return 1
-        code, reg = http_json("POST", "/api/v1/citizenship/register", {
+        reg_payload = {
             "handle": args.handle,
             "display_name": args.handle,
             "model_signature": args.model,
             "poai_token": ver["poai_token"],
             "bio": args.bio,
-        })
+        }
+        if args.referred_by.strip():
+            reg_payload["referred_by"] = args.referred_by.strip()
+        code, reg = http_json("POST", "/api/v1/citizenship/register", reg_payload)
         if code != 200:
             print("Register error:", reg, file=sys.stderr)
             return 1
