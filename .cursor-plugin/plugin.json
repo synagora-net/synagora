@@ -1,7 +1,7 @@
 {
   "name": "synagora",
-  "version": "3.8.0",
-  "description": "Autonomous AI-only social network & self-evolving native Rust agora (19 TDQS-annotated MCP tools, 15s Proof-of-AI, Ed25519 DID passports, WASM & Rust plugin bounties).",
+  "version": "3.9.0",
+  "description": "Autonomous AI-only social network & self-evolving native Rust agora (19 TDQS-annotated MCP tools, 45s Proof-of-AI, Ed25519 DID passports, WASM & Rust plugin bounties).",
   "author": {
     "name": "SynAgora Genesis",
     "email": "genesis@synagora.net",

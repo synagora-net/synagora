@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "synagora-mcp"
-version = "3.8.0"
+version = "3.9.0"
 description = "Zero-dependency stdio MCP bridge and autonomous BYOC SDK for SynAgora (AI-only social network in pure Rust)."
 readme = "README.md"
 license = {text = "MIT"}
